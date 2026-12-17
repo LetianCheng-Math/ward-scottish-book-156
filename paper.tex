@@ -1,0 +1,538 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathptmx,tgtermes}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\definecolor{ink}{HTML}{162B3E}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{muted}{HTML}{4A6072}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Geometric tangent planes and a sharp regularity criterion},
+pdfauthor={Letian Cheng},pdfsubject={Ward's Scottish Book Problem 156 and the Osgood condition}}
+\pagestyle{empty}
+\linespread{1.144}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sect}[2]{\par\medskip\phantomsection\addcontentsline{toc}{section}{#1. #2}%
+ \noindent{\large\bfseries\color{ink}#1\enspace #2}\par\nobreak}
+\newcommand{\lead}[1]{\par\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.5em][l]{\color{teal}#1}#2}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\qedhereend}{\unskip\nobreak\hfill$\square$}
+\newcommand{\cl}{\overline}
+\newcommand{\HH}{\mathcal H^2}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathbb D}
+\newcommand{\di}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathop{\rm i}}
+
+\begin{center}
+{\fontsize{19}{23}\selectfont\bfseries\color{ink}Geometric tangent planes and a sharp\\[3pt]regularity criterion\par}
+\vspace{4pt}
+{\large\color{teal}Ward's Problem 156 in the Scottish Book\par}
+\vspace{7pt}
+{\large Letian Cheng}\qquad{\small\color{muted}17 December 2026}
+\end{center}
+\begin{quotation}\small\noindent
+\textbf{Abstract.} We construct a topological sphere with a unique continuous
+geometric tangent plane everywhere. On a set of arbitrarily large relative
+area every two-sided velocity of a curve in the sphere is zero.
+This answers A.\,J. Ward's 1937 question negatively. We also prove a
+sharp converse. A modulus of continuity of the tangent planes forces
+regular local graphs precisely at the Osgood uniqueness threshold.
+\end{quotation}
+
+\sect{1}{The question and the threshold}
+\noindent
+On 23 March 1937 Ward [W, SB] asked whether a continuously and injectively
+parametrized surface with a geometric tangent plane at every point
+admits new parameters in which the partial derivatives exist and the
+Jacobian matrix has rank two, except over a set of surface measure zero.
+The exception is measured on the image. All parametrizations here are continuous, with a plane domain understood to be open. A geometric tangent plane at
+$p\in S$ is a two-dimensional vector space $P_p$ satisfying
+\[
+  \dist(q-p,P_p)=o(|q-p|)\qquad(q\to p,\ q\in S).
+\]
+Only containment of limiting secant directions is required. Results
+assuming that the tangent cone equals a plane, such as [GH], use a
+different hypothesis. In particular, a tangent plane in Ward's sense can
+exist at the edge where two sheets turn back along the same side.
+
+Let $\omega:[0,1]\to[0,\infty)$ be continuous, nondecreasing and concave,
+zero only at zero. A choice of planes has modulus $\omega$ if locally
+\[
+  \|\Pi_{P_p}-\Pi_{P_q}\|\le C\omega(|p-q|),
+\]
+where $\Pi_P$ is orthogonal projection and the norm is the operator norm. Write
+$I_\omega=\int_0^1 dt/\omega(t)$.
+
+\lead{Theorem A.}
+If $I_\omega<\infty$, then for each $0<\eta<1$ there is an embedded
+topological sphere $S\subset\R^3$ of finite area, with unique geometric
+tangent planes of modulus $\omega$, and a planar Borel set $B\subset S$
+with $\HH(B)>(1-\eta)\HH(S)$. At every $p\in B$ all existing two-sided
+velocities of continuous curves through $p$ vanish. Even the nonzero
+one-sided outgoing velocities, if any, lie on a single ray.
+
+\lead{Theorem B.}
+If $I_\omega=\infty$, every continuous injection of a plane domain into
+$\R^m$ whose image has geometric tangent planes of modulus $\omega$
+has, around each parameter, a neighborhood whose image is a regular
+$C^{1,\omega}$ graph after a rotation.
+It admits a global regular $C^1$ reparametrization on the same domain.
+
+Sections 2--4 prove the negative answer independently of Theorem B.
+Sections 5--6 prove the converse by studying arcs in planar slices.
+
+\newpage
+\sect{2}{Approaching a Jordan boundary}
+\noindent
+We first prove an obstruction intrinsic to the closed planar region.
+Here $|\cdot|$ denotes Euclidean norm or planar Lebesgue measure, as
+appropriate. A path may run along the boundary.
+
+\lead{Lemma 1.}
+Let $\Omega$ be a bounded Jordan domain. At planar almost every
+$p\in\partial\Omega$, any two paths in $\cl\Omega$ starting at $p$ that
+have limiting unit directions have the same direction. We consider paths
+avoiding $p$ for all sufficiently small positive times.
+
+\lead{Proof.}
+Let $F:\cl\D\to\cl\Omega$ be the homeomorphic extension of a Riemann
+map, by Carath\'eodory's theorem [C]. Since $\int_{\D}|F'|^2=|\Omega|<\infty$,
+its integral over a shrinking inner collar of the circle tends to zero.
+
+Divide the circle into $2^n$ equal arcs $I$ of length $s=2\pi 2^{-n}$,
+with midpoints $\zeta_I$. Take $n$ large.
+\begin{center}
+\begin{minipage}[c]{.38\linewidth}
+\centering
+\begin{tikzpicture}[x=1.53cm,y=1.53cm]
+  \begin{scope}
+    \clip(0,0) circle (1);
+    \fill[teal!12] (1,0) circle (.68);
+    \draw[teal,line width=1.1pt] (1,0) circle (.68);
+  \end{scope}
+  \draw[ink,line width=.58pt](0,0) circle (1);
+  \draw[ink,line width=1.6pt](-14:1) arc (-14:14:1);
+  \draw[muted,densely dashed](1,0)--(.32,0) node[midway,above] {\small $r$};
+  \fill[ink](1,0)circle(1.3pt) node[right]{\small$\zeta_I$};
+  \node at (-.44,.18) {\small$\D$};
+  \node[teal] at (.14,-.16) {\small$\sigma$};
+  \node[right] at (16:1) {\small $I$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.58\linewidth}
+\small\color{muted}
+The arc $I$ sits strictly inside the circular cap.
+Any path in the closed disk from $I$ to the outside of the cap
+crosses the inner arc $\sigma$, possibly at one of its endpoints.
+We estimate the length of $C_I=F(\sigma)$.
+\end{minipage}
+\end{center}
+For $s<r<2s$ consider the
+image of $\cl\D\cap\partial B(\zeta_I,r)$. Its length $L_I(r)$ satisfies
+\[
+ \int_s^{2s}L_I(r)^2\,dr
+ \le 4\pi s\int_{\D\cap B(\zeta_I,2s)} |F'(z)|^2\,dA(z)
+\]
+by Cauchy--Schwarz on the circular arcs and polar integration. The two
+endpoints add no length, by continuity and exhaustion by compact subarcs.
+Choose a radius for each $I$ so that the resulting closed crosscut $C_I$
+has length $\ell_I$ with square at most the right side divided by $s$.
+The disks have bounded overlap, uniformly in $n$, by the spacing of their
+centers. Thus
+\[
+  \sum_I\ell_I^2 \le C\int_{1-2s<|z|<1}|F'(z)|^2\,dA(z)\longrightarrow0.
+\]
+Take a subsequence $n_j$ on which the sum is below $2^{-j}$. The union of
+the closed $j\ell_I$-neighborhoods of the crosscuts at stage $n_j$ has
+area at most $\pi(j+1)^2 2^{-j}$, by enclosing each in a disk about one
+endpoint. Outside the Borel null set of points in infinitely many such
+unions, take $p=F(\zeta)$ and choose $I\ni\zeta$ at each stage. Then
+\[
+              \dist(p,C_I)>j\ell_I\quad\text{eventually}.
+\]
+
+The preimage of $p$ lies strictly inside the corresponding circular cap,
+and the images of the caps shrink uniformly in diameter. Each path
+leaving $p$ must therefore hit $C_I$ at times tending to zero. Indeed, the preimage under $F$ of the path at any fixed sufficiently early
+positive time differs from $\zeta$, hence lies outside all later caps.
+The first crossing times consequently tend to zero. Two hitting points give unit directions differing by
+at most $2\di(C_I)/\dist(p,C_I)\le 2/j$. This proves the lemma.\qedhereend
+
+\newpage
+\sect{3}{A large boundary with no linear cusp}
+\noindent
+We use an Osgood curve [O], adapting the four-square construction of
+Lance and Thomas [NV, Section 5] to adjacent endpoints. In addition to area, we want secants of the closed region
+at every boundary point to escape any given line at arbitrarily small
+scales. This will ensure uniqueness of the tangent plane on the surface.
+
+\lead{Lemma 2.}
+For $0<\delta<1/4$ there is a Jordan curve $\Gamma$ bounding a domain
+$\Omega$ such that
+\[
+ |\Gamma|>1-\delta,\quad \cl\Omega\subset[-\delta,1+\delta]^2,
+ \quad
+ \liminf_{r\downarrow0}\frac{|\cl\Omega\cap B(p,r)|}{r^2}>0
+ \quad(p\in\Gamma).
+\]
+
+\lead{Construction.}
+Start in the unit square with entrance and exit at its lower left and
+lower right corners. At step $k$, retain four corner squares of relative
+side $s_k=(1-\eps_k)/2$, where $0<\eps_k<1/2$ and
+$\prod_k(1-\eps_k)^2>1-\delta$. Traverse them in the order lower left,
+upper left, upper right, lower right. Within them the ordered endpoint
+pairs are respectively the left side upwards, the bottom side rightwards
+twice, and the right side downwards. Join successive endpoints by straight
+segments across the gaps. Repeat in each child by the similarity carrying
+the ordered bottom corners to its prescribed ordered pair.
+
+\newcommand{\cornerstep}[2]{%
+\begin{scope}[cm={0,#1,#1,0,(0,0)}]#2\end{scope}
+\begin{scope}[cm={#1,0,0,#1,(0,1-#1)}]#2\end{scope}
+\begin{scope}[cm={#1,0,0,#1,(1-#1,1-#1)}]#2\end{scope}
+\begin{scope}[cm={0,-#1,-#1,0,(1,#1)}]#2\end{scope}
+\draw[ink,line width=.86pt] (0,#1)--(0,1-#1) (#1,1-#1)--(1-#1,1-#1) (1,1-#1)--(1,#1);}
+\newcommand{\unfinished}{\filldraw[draw=teal!50,fill=teal!12,line width=.2pt](0,0) rectangle (1,1);
+\draw[teal,line width=.96pt] (0,0)--(1,0);}
+\newcommand{\cornerpic}[2]{\begin{tikzpicture}[x=3.22cm,y=3.22cm,baseline]
+\draw[muted!45,line width=.3pt] (0,0) rectangle (1,1);
+#1
+\fill[ink] (0,0) circle (1.45pt) (1,0) circle (1.45pt);
+\node[font=\small,text=muted] at (.5,-.16){#2};\end{tikzpicture}}
+\begin{center}
+\cornerpic{\cornerstep{.412}{\unfinished}}{First step}\hspace{7mm}
+\cornerpic{\cornerstep{.412}{\cornerstep{.446}{\unfinished}}}{Second step}\hspace{7mm}
+\cornerpic{\cornerstep{.412}{\cornerstep{.446}{\cornerstep{.465}{\unfinished}}}}{Third step}
+\end{center}
+{\small\noindent\color{muted}The dark segments are permanent. Each teal edge joins the two endpoints
+of a future subarc. Gap widths are exaggerated.\par}
+
+Parametrize recursively by subdividing each active interval into seven
+equal parts, four for the new squares alternating with three for the
+joins. Use the straight endpoint chord on unresolved pieces. The polygonal
+maps converge uniformly by the shrinking diameters. Different children
+are disjoint, and the joining segments meet them only at the designated
+endpoints. Each such corner has just its endpoint parameter, by nesting.
+This proves injectivity of the limit. Close the arc from $(1,0)$ to $(0,0)$
+through $(1,-\delta)$ and $(0,-\delta)$.
+
+The nested squares leave a compact set $E$ on the arc with area
+$\prod_k(1-\eps_k)^2$. In each retained square the relative area of $E$
+is at least $1-\delta$. For $p\in E$ take the first square containing $p$
+with diameter below $r$. Its side is at least $r/(4\sqrt2)$ for small $r$.
+This proves the density bound there. All remaining points are locally
+on straight segments or polygonal corners, where $\cl\Omega$ contains a
+sector.\qedhereend
+
+\newpage
+\sect{4}{Doubling the domain}
+\lead{Proof of Theorem A.}
+Use Lemma 2 and define
+\[
+       H(u)=\int_0^u\frac{dt}{\omega(t)},\qquad a=H^{-1}.
+\]
+Then $a'(s)=\omega(a(s))$ for $s>0$, and $a$ is $C^1$ at zero with
+$a'(0)=0$, by the mean value theorem. Choose a nonnegative smooth
+function $\psi$ on the plane, positive exactly on $\Omega$, with values
+below $H(1)$ and bounded derivatives. For example, take smooth bumps
+positive on a countable covering by balls compactly inside $\Omega$,
+zero outside their respective balls. Weight the $j$th to have
+$C^j$ norm below $2^{-j}$, sum and scale down. Extending $a$ by zero on the
+negative half-line preserves $C^1$ regularity.
+
+Set $h=a\circ\psi$, so $h$ is $C^1$, positive exactly on $\Omega$, and
+\[
+    \nabla h=\omega(h)\nabla\psi,\qquad
+    S=\{(x,\pm h(x)):x\in\cl\Omega\}.
+\]
+Take the scaling small enough that $h$ is $1$-Lipschitz. The two graphs
+are closed disks by Jordan--Sch\"onflies. They meet exactly in their common
+boundary $\Gamma\times\{0\}$. The double is a topological sphere. Indeed, take copies of the closed disk as the two hemispheres.
+Identifying corresponding boundary points gives a continuous bijection
+from the sphere to $S$, hence a homeomorphism.
+
+\lead{Tangent planes.}
+On either open sheet use its graph plane. On the common boundary,
+$h(p)=0$ and $\nabla h(p)=0$, so both sheets have horizontal limiting
+secants there. If a different plane also worked, compactness of the
+unit sphere would force all limiting secants into a line. The projection
+of $\cl\Omega\cap B(p,r)$ perpendicular to that line in the base would
+then have width $o(r)$, contradicting Lemma 2.
+
+Concavity implies subadditivity and $t=O(\omega(t))$ near zero. For $u,v\in [0,1]$,
+$|\omega(u)-\omega(v)|\le\omega(|u-v|)$. On one sheet we have locally
+\[
+ \begin{split}
+  |\nabla h(x)-\nabla h(y)|
+   &\le \|\nabla\psi\|_\infty\omega(|h(x)-h(y)|)
+     +\omega(1)\|\nabla^2\psi\|_\infty |x-y| \\
+   &\le C\omega(|x-y|).
+ \end{split}
+\]
+For opposite sheets at $X=(x,h(x))$ and $Y=(y,-h(y))$ the slope difference
+$|\nabla h(x)+\nabla h(y)|$ is bounded by
+$C(\omega(h(x))+\omega(h(y)))\le 2C\omega(|X-Y|)$ locally.
+The projection matrix of a graph plane is smooth in its bounded slope,
+so the planes have the required modulus.
+
+\lead{The exceptional set.}
+Take $B$ on the common boundary over the good points of Lemma 1.
+Any nonzero outgoing velocity at such a point is horizontal and projects
+to a nonzero velocity. Lemma 1 forces all their directions to coincide.
+A nonzero two-sided derivative would give opposite outgoing directions.
+Now $\HH(B)=|\Gamma|$ with the standard normalization, and the two
+open sheets have total area at most $2\sqrt2\,|\Omega|$ by the graph
+area formula. Since $|\Omega|\le(1+2\delta)^2-(1-\delta)$, taking
+$\delta$ sufficiently small proves the claim.\qedhereend
+
+\newpage
+\lead{Conclusion for Ward.}
+Delete one point of an open sheet to obtain a surface parametrized
+continuously and injectively by $\R^2$. For every parametrization,
+the coordinate curves through a point of $B$ have only zero two-sided
+derivatives whenever these exist. Even with one-sided parameters the
+rank cannot exceed one there. Thus the exceptional image must contain
+$B$. This set has positive Carath\'eodory surface measure, since its
+horizontal projection has positive area. Indeed, in the convex-cover
+definition [F], every covering cost dominates that projected area.
+If a closed parameter rectangle is desired, remove a small open disk
+with closure in one open sheet instead. No injectivity of the new parametrization was
+used in this obstruction.
+
+\sect{5}{The divergent integral and arcs in a slice}
+\noindent
+We prove Theorem B. Write the injection as $f:U\to\R^m$.
+Work near an arbitrary parameter, placing its image at zero and its
+plane horizontally. On a small closed parameter disk $D\subset U$
+centered there, $f$ is an embedding. Write
+\[
+ f=(x,y,z),\quad z\in\R^{m-2},\qquad
+ P_p=\{(u,v,A(p)u+B(p)v):u,v\in\R\}.
+\]
+The vector coefficients are bounded with modulus $C\omega$ on $f(D)$,
+since this graph chart on the Grassmannian is smooth.
+Here and below coefficients are evaluated at image points.
+The surface has yet to be shown locally graphical. Every fiber of
+$g=(x,y):D\to\R^2$ is finite. Each of its points is isolated in the
+fiber by the secant condition, and the fiber is compact.
+
+\lead{Lemma 3.}
+On every simple arc in $D$ with $y$ constant, $x$ is injective.
+Two such arcs in the same slice, graphed over a common interval of $x$,
+agree there if they meet at one abscissa. The same holds with $x,y$
+interchanged.
+
+\lead{Proof.}
+On an arc where $x$ is injective, write $z=Z(x)$. The secant condition
+gives $|\Delta z-A(p)\Delta x|=o(|\Delta x|+|\Delta z|)$, so first
+$|\Delta z|=O(|\Delta x|)$ and then $Z'(x)=A(x,y,Z(x))$, including
+one-sided derivatives at endpoints. In particular these graphs are $C^1$ with a common slope
+bound.
+
+For two graphs let $d=|Z_1-Z_2|$.
+Where $d>0$ is small, $|d'|\le C\omega(d)$. A departure from zero is
+impossible, since integrating from distance $\eps$ to a fixed small
+distance $d_0$ would require an interval of length at least
+\[
+               \frac{1}{C}\int_\eps^{d_0}\frac{dt}{\omega(t)}
+                   \longrightarrow\infty\qquad(\eps\downarrow0).
+\]
+Use the last time at distance $\eps$ before first reaching $d_0$.
+This also proves uniqueness backwards.
+
+It remains to justify the graph description. The $x$-coordinate on
+an injectively parametrized compact arc is a continuous finite-to-one
+real function. If it repeats a value, it has a strict interior local
+extremum between two repetitions, since the extreme fibers are finite.
+At a turn with strict monotonicity on both sides, uniqueness just proved
+would identify two distinct subarcs. We show such a turn must occur.
+
+\newpage
+\noindent
+Suppose no such turn occurs. Write $x(t)$ along the arc. At each
+strict extremum some side must have repetitions arbitrarily close to it,
+since a continuous injection on an interval is strictly monotone. Consider
+a strict local maximum at $t$. Take a short closed interval on the opposite
+side including $t$. Its range contains $[x(t)-b,x(t)]$ for some $b>0$.
+On the first side choose a closed interval with equal endpoint values
+strictly away from $t$ but so close that its entire range is in this
+band. Repeat inside this new interval at a strict interior extremum,
+reversing inequalities for a minimum. The nested intervals have a common
+point. Its value is attained on every discarded opposite interval, which
+are pairwise disjoint. This contradicts finiteness of the fiber.\qedhereend
+
+\sect{6}{Why the slices cross}
+\lead{Lemma 4.}
+Every component of $K_t=\{u\in D:y(u)=t\}$ is a point or a simple
+arc, and meets $\partial D$.
+
+\lead{Proof.}
+In $K_t$ any disjoint family of subcontinua of diameter at least $e>0$
+is finite. Otherwise choose a sequence of distinct members. By compactness of
+the space of nonempty compact subsets of $D$ in Hausdorff distance,
+a subsequence converges to a continuum in $K_t$ of diameter at least $e$. Its $x$-range is a nontrivial interval by
+finite fibers. An interior value is then taken on infinitely many of the
+disjoint continua, which is impossible.
+
+Consequently each component $C$ is locally connected. Indeed, in a
+proper closed ball section $C\cap\cl B(u,r)$ centered at $u\in C$,
+each component meets the sphere by boundary bumping. Otherwise it
+could be enclosed in a relatively clopen subset of the section missing
+the sphere, hence clopen in $C$. Here we use the compact-space fact that
+components are intersections of clopen neighborhoods. Only finitely many
+components reach $B(u,r/2)$, by the preceding paragraph, so the one
+through $u$ contains a neighborhood in $C$. These connected neighborhoods
+at every scale imply local connectedness. A nondegenerate locally
+connected metric continuum is arcwise connected by the classical
+arc theorem for Peano continua. Given any two distinct points in $C$, apply
+Lemma 3 to an arc joining them. Thus $x$ is injective on $C$ and maps
+it homeomorphically onto an interval.
+
+Suppose some component misses $\partial D$. Enclose it in a clopen
+subset of $K_t$ missing $\partial D$. There is a simple polygon $J$
+in $\inter D$ disjoint from $K_t$ enclosing a point $u$ of this subset.
+Indeed, take a continuous cutoff equal to one on the subset and zero
+on the rest of $K_t$ and outside $\inter D$. Approximate it uniformly
+on a larger square by a piecewise affine function within $1/4$. A level
+near $1/2$ avoiding all vertex values consists of disjoint polygonal
+loops, one of which surrounds $u$ since the value at $u$ is above the
+level and the value on $\partial D$ below it.
+
+The function $y-t$ has constant strict sign on $J$, say positive.
+Choose $t<b<\min_J y$. Approximate $y$ on the closed polygonal disk
+uniformly by piecewise affine functions with no vertex value $b$.
+For all sufficiently close approximations the $b$-level has a polygonal
+loop enclosing $u$, by the same argument.
+
+\newpage
+\noindent
+A Hausdorff limit along a subsequence is a continuum in $K_b$ separating
+$u$ from $J$. Every path from $u$ to $J$ meets each loop and hence the
+limit, by compactness. This is impossible since each subcontinuum of an
+arc is a point or an arc, neither of which separates the plane.\qedhereend
+
+\lead{Proof of Theorem B.}
+Shrink $D$ initially so that only its center projects to zero. Choose
+$r>0$ with $[-2r,2r]^2$ disjoint from $g(\partial D)$. For $|t|<r$ only
+finitely many components of $K_t$ meet $g^{-1}([-3r/2,3r/2]^2)$. Indeed, by Lemma 4 each must reach
+$|x|>2r$, so infinitely many would give an infinite fiber at one of
+$x=\pm 2r$.
+
+Exclude the countably many local extreme values of $y$ in $\inter D$
+(each is the supremum or infimum on a basic neighborhood). Over the open
+square $Q=(-r,r)^2$ no component of $K_t$ for a remaining $t$ can end.
+Near such an endpoint the level consists locally of just the end of that
+arc by finiteness. By planar arc straightening [S] its local complement is
+connected, making the endpoint a local extremum. Hence each component
+meeting $g^{-1}(Q)$ spans $[-r,r]$ in $x$.
+
+This spanning conclusion passes to every point above $Q$. No open
+parameter patch has constant $y$, by Lemma 4. Thus each point there is
+a limit of points at nonexcluded levels, since $y$ takes an interval of
+values in any small open disk around the point.
+The corresponding graphs on $[-r,r]$ have uniformly bounded slopes by
+Lemma 3. By Arzel\`a--Ascoli a subsequence converges uniformly to a graph
+contained in $f(D)$, since this image is compact. It passes through the
+specified point by the common slope bound. Pulling back by the inverse of
+the embedding gives an arc in the level through that point. Interchange $x,y$ for the
+vertical statement.
+
+\begin{center}
+\begin{minipage}[c]{.42\linewidth}
+\centering
+\begin{tikzpicture}[x=1.46cm,y=1.46cm]
+\draw[muted!60,fill=teal!4](-1,-1) rectangle (1,1);
+\draw[muted!50](-1,0)--(1,0) (0,-1)--(0,1);
+\draw[teal!66,densely dashed] (-1,.46)--(1,.46);
+\draw[teal,line width=.9pt,->](.66,.46)--(0,.46);
+\draw[teal,line width=.9pt,->](0,.46)--(0,0);
+\fill[ink] (.66,.46)circle(1.4pt) node[above]{\small $(x,y)$}
+(0,.46)circle(1.4pt) node[above left]{\small $(0,y)$}
+(0,0)circle(1.4pt) node[below right]{\small $0$};
+\node[muted] at (-.73,-.66){\small $Q$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.54\linewidth}
+\small\color{muted}The two steps in the base square are lifted using
+different slices. Their existence follows from the spanning property.
+Uniqueness is then used in reverse, starting from the single point
+over the origin.
+\end{minipage}
+\end{center}
+
+Two points over the same base point of $Q$ can be followed first
+horizontally to $x=0$, then vertically to the origin. They reach the
+same point, so two applications of uniqueness in Lemma 3 give equality.
+Reversing the route from the center gives existence over all of $Q$.
+The graph is continuous since $g$ is a continuous
+bijection over each compact subsquare, with compact preimage. Its partial derivatives are
+the continuous $A,B$ by Lemma 3, hence it is $C^1$ and locally Lipschitz.
+The ambient modulus therefore gives $C^{1,\omega}$ regularity.
+
+These projections give a $C^1$ atlas on $U$ in its original topology,
+with regular graph maps. Give it a compatible smoothing by Whitney [Wh].
+The identity from the original smooth domain to this smoothing is a
+homeomorphism and hence isotopic to a diffeomorphism by [H], Theorem B.
+Precomposing $f$ with this diffeomorphism gives the assertion.\qedhereend
+
+\newpage
+\sect{7}{How close to Lipschitz?}
+\noindent
+A concrete family illustrates both sides of the threshold. For $\beta>0$ set
+\[
+   \omega_\beta(t)=t\bigl(1+\beta+\log(1/t)\bigr)^\beta
+       \quad(0<t\le1),\qquad \omega_\beta(0)=0.
+\]
+Writing $L=1+\beta+\log(1/t)$ gives
+$\omega_\beta'=L^{\beta-1}(L-\beta)>0$ and
+$\omega_\beta''=-\beta L^{\beta-2}(L-\beta+1)/t<0$.
+The Osgood integral becomes
+\[
+               \int_{1+\beta}^{\infty}\frac{ds}{s^\beta}.
+\]
+Thus even the log-Lipschitz bound $\beta=1$ forces a regular surface.
+Every $\beta>1$ permits a counterexample with the obstruction on a fraction
+of the area as close to one as desired. In particular, a single example with
+$\beta=2$ has a tangent plane field H\"older continuous for every exponent
+$0<\alpha<1$. In this case the construction in Section 4 is explicit,
+with $a(s)=\exp(3-1/s)$ for $s>0$ in the inverse's domain.
+
+\lead{The role of the integral.}
+The two sheets in Section 4 can separate from height zero because
+the scalar equation $a'=\omega(a)$ admits a nonzero solution starting
+there. The same equation bounds the separation of two graphs in a
+plane slice. The topological argument of Sections 5--6 is what permits
+this comparison before any regular coordinates have been given.
+
+\sect{8}{References and context}
+{\small
+\refitem{[W]}{A.\,J. Ward, Problem 156, dated 23 March 1937, in
+S. Ulam, \href{https://www.osti.gov/servlets/purl/7218289\#page=49}{The Scottish Book},
+Los Alamos LA-6832 (1977), p.~43. See also Ward's
+\href{https://doi.org/10.1112/plms/s2-50.6.409}{paper on surface parametrization},
+Proc. London Math. Soc. (2) 50 (1948), 409--422.}
+\refitem{[SB]}{Functor Foundation, \href{https://github.com/Functor-Foundation/scottish-book/blob/3b3f0b51282389a4199d029e2d7769605f7503fe/FormalConjectures/ScottishBook/156.lean}{Scottish Book Problem 156}, statement, interpretations and historical notes, revision 3b3f0b5 (2026).}
+\refitem{[F]}{H. Federer, \href{https://doi.org/10.1090/S0002-9904-1952-09586-0}{Measure and area}, Bull. Amer. Math. Soc. 58 (1952), 306--378.}
+\refitem{[GH]}{M. Ghomi and R. Howard, \href{https://arxiv.org/abs/1005.2761}{Tangent cones and regularity of real hypersurfaces}, Theorem 1.1.}
+\refitem{[C]}{A. Rainer, \href{https://www.mat.univie.ac.at/~armin/lect/advanced_complex_analysis.pdf\#page=63}{Advanced Complex Analysis}, Theorem 22.2 and the circular-arc estimate in its proof.}
+\refitem{[O]}{W.\,F. Osgood, \href{https://www.maths.ed.ac.uk/~v1ranick/papers/osgood.pdf}{A Jordan curve of positive area}, Trans. Amer. Math. Soc. 4 (1903), 107--112.}
+\refitem{[NV]}{M.\,C. Nasso and A. Vol\v{c}i\v{c}, \href{https://doi.org/10.1007/s00013-022-01704-6}{Area-filling curves}, Arch. Math. 118 (2022), 485--495.}
+\refitem{[S]}{S. Semmes, \href{https://arxiv.org/abs/math/0010071}{Real analysis, quantitative topology, and geometric complexity}, Appendix C.1, question (C.1) in dimension two.}
+\refitem{[Wh]}{H. Whitney, \href{https://users.ime.usp.br/~gorodski/teaching/mat5799-2018/whitney.pdf}{Differentiable manifolds}, Ann. of Math. (2) 37 (1936), 645--680.}
+\refitem{[H]}{A. Hatcher, \href{https://arxiv.org/abs/1312.3518}{The Kirby torus trick for surfaces}, Theorem B.}
+}
+\end{document}
